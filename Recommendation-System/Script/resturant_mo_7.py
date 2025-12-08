@@ -417,7 +417,7 @@ class RestaurantRecommender:
             
             return True
         except Exception as e:
-            print(f"\n❌ Error saving model: {e}")
+            print(f"\n Error saving model: {e}")
             return False
     
     @classmethod
@@ -869,32 +869,32 @@ class RestaurantRecommender:
             
             for idx, row in results.iterrows():
                 print(f"{idx + 1}. 🍽️  {row['name']}")
-                print(f"   🆔 Place ID: {row.get('place_id', 'N/A')}")
-                print(f"   ⭐ Rating: {row.get('rating', 'N/A')} ({row.get('review_count', 0)} reviews)")
-                print(f"   🍴 Cuisine: {row.get('cuisine_type', row.get('cuisine', 'N/A'))}")
-                print(f"   🏠 Type: {row.get('restaurant_type', 'N/A')}")
+                print(f"    Place ID: {row.get('place_id', 'N/A')}")
+                print(f"    Rating: {row.get('rating', 'N/A')} ({row.get('review_count', 0)} reviews)")
+                print(f"    Cuisine: {row.get('cuisine_type', row.get('cuisine', 'N/A'))}")
+                print(f"    Type: {row.get('restaurant_type', 'N/A')}")
                 
                 # Price display
                 price_range = row.get('price_range', 'N/A')
                 price_level = row.get('price_level', '')
                 if price_level:
-                    print(f"   💰 Price: {price_range} (Level {price_level})")
+                    print(f"    Price: {price_range} (Level {price_level})")
                 else:
-                    print(f"   💰 Price: {price_range}")
+                    print(f"    Price: {price_range}")
                 
-                print(f"   🎭 Atmosphere: {row.get('atmosphere', 'N/A')}")
+                print(f"    Atmosphere: {row.get('atmosphere', 'N/A')}")
                 
                 # Optional fields
                 if 'distance_km' in row:
-                    print(f"   📍 Distance: {row['distance_km']} km")
+                    print(f"    Distance: {row['distance_km']} km")
                 if 'similarity_score' in row:
-                    print(f"   🔗 Similarity: {row['similarity_score']}")
+                    print(f"    Similarity: {row['similarity_score']}")
                 if 'predicted_rating' in row:
-                    print(f"   🎯 Predicted Rating: {row['predicted_rating']}")
+                    print(f"    Predicted Rating: {row['predicted_rating']}")
                 if 'amenities' in row and row['amenities']:
-                    print(f"   ✨ Amenities: {row['amenities']}")
+                    print(f"    Amenities: {row['amenities']}")
                 
-                print(f"   📍 Address: {row.get('address', 'N/A')}")
+                print(f"    Address: {row.get('address', 'N/A')}")
                 print()
             
             print(f"{'='*70}\n")
@@ -947,13 +947,13 @@ if __name__ == "__main__":
                 recommender.save_model(model_filepath)
                 
             except FileNotFoundError as e:
-                print(f"\n❌ Error: Could not find data files!")
+                print(f"\n Error: Could not find data files!")
                 print(f"Please make sure these files exist:")
                 print(f"  - {restaurants_file}")
                 print(f"  - {reviews_file}")
                 exit()
             except Exception as e:
-                print(f"\n❌ Error: {e}")
+                print(f"\n Error: {e}")
                 import traceback
                 traceback.print_exc()
                 exit()
@@ -971,13 +971,13 @@ if __name__ == "__main__":
             recommender.save_model(model_filepath)
             
         except FileNotFoundError as e:
-            print(f"\n❌ Error: Could not find data files!")
+            print(f"\n Error: Could not find data files!")
             print(f"Please make sure these files exist:")
             print(f"  - {restaurants_file}")
             print(f"  - {reviews_file}")
             exit()
         except Exception as e:
-            print(f"\n❌ Error: {e}")
+            print(f"\n Error: {e}")
             import traceback
             traceback.print_exc()
             exit()
@@ -1062,6 +1062,6 @@ if __name__ == "__main__":
     print(f"  ✓ Restaurant type filter")
     
     print("\n" + "=" * 70)
-    print("✅ ALL TESTS PASSED - SYSTEM READY!")
+    print(" ALL TESTS PASSED - SYSTEM READY!")
     print("=" * 70)
     print("\nPlace IDs are now displayed in all recommendations!")
